@@ -41,3 +41,9 @@ body {
   border-radius: .5rem;
   cursor: pointer;
 }
+
+.cart {
+  height: 800px;
+  width: 100%;
+  text-align: center;
+}

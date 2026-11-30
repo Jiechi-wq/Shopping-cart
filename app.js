@@ -25,11 +25,11 @@ function inject(items){
     const container = document.querySelector(".container");
     container.insertAdjacentHTML(
             "beforeend",
-    `<div class="card" data-item="${items.animal}">
+    `<div class="card" data-item="${items.cost}" data-category="${items.animal}">
         <h2 class="card-header">${items.name}</h2>
         <img class ="img" src="${items.img}" alt="" />
         <p>$${items.cost}</p>
-        <button class="btn" onclick ="addToCart('${items.cost}')"> add to cart</button>
+        <button class="btn"> add to cart</button>
       </div> `,
     );
 };
@@ -37,19 +37,19 @@ function inject(items){
 Meats.forEach(inject);
 
 function filterItems(category){
-    const items = document.querySelectorAll("[data-item]");
+    const items = document.querySelectorAll("[data-category]");
     items.forEach((item) => {
-        if(item.getAttribute("data-item") === category || category === "All"){
+        if(item.getAttribute("data-category") === category || category === "All"){
             item.style.display = "";
         } else {
             item.style.display = "none";
         }
-    })
+    });
 };
 let inCart = [];
-const buttons = document.querySelectorAll("button");
+const buttons = document.querySelectorAll(".card").querySelectorAll("button");
 buttons.forEach((button) => button.addEventListener("click", function(event){
-    console.log(event.target.closest(".card"));
+    console.log(event.target.closest(".card").getAttribute("data-item"));
 }),
 );
 
