@@ -40,20 +40,16 @@ function filterItems(category){
     const items = document.querySelectorAll("[data-item]");
     items.forEach((item) => {
         if(item.getAttribute("data-item") === category || category === "All"){
-            item.style.display = "block";
+            item.style.display = "";
         } else {
             item.style.display = "none";
         }
     })
 };
-
-function addToCart(item){
-
-};
-
+let inCart = [];
 const buttons = document.querySelectorAll("button");
 buttons.forEach((button) => button.addEventListener("click", function(event){
-    console.log(event.target.closest(".card").getAttribute("data-item"));
+    console.log(event.target.closest(".card"));
 }),
 );
 
