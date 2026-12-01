@@ -47,9 +47,11 @@ function filterItems(category){
     });
 };
 let inCart = [];
-const buttons = document.querySelectorAll(".card").querySelectorAll("button");
+const buttons = document.querySelectorAll(".card");
 buttons.forEach((button) => button.addEventListener("click", function(event){
-    console.log(event.target.closest(".card").getAttribute("data-item"));
+    let addedItem = event.target.closest(".card");
+    inCart.push(addedItem);
+    console.log(inCart);
 }),
 );
 
