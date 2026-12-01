@@ -37,12 +37,12 @@ function inject(items){
 Meats.forEach(inject);
 
 function filterItems(category){
-    const items = document.querySelectorAll("[data-category]");
-    items.forEach((item) => {
-        if(item.getAttribute("data-category") === category || category === "All"){
-            item.style.display = "";
+    document.querySelectorAll(".card").forEach((card) => {
+    let items = card.getAttribute("data-category");
+        if(category === items || category === "All"){
+            card.style.display = "";
         } else {
-            item.style.display = "none";
+            card.style.display = "none";
         }
     });
 };
