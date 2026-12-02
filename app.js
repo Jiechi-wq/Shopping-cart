@@ -25,10 +25,10 @@ function inject(items){
     const container = document.querySelector(".container");
     container.insertAdjacentHTML(
             "beforeend",
-    `<div class="card" data-item="${items.cost}" data-category="${items.animal}">
+    `<div class="card" data-item="${items.name}" data-category="${items.animal}">
         <h2 class="card-header">${items.name}</h2>
         <img class ="img" src="${items.img}" alt="" />
-        <p>$${items.cost}</p>
+        <p>$${items.cost.toFixed(2)}</p>
         <button class="btn"> add to cart</button>
       </div> `,
     );
@@ -46,14 +46,46 @@ function filterItems(category){
         }
     });
 };
+
 let inCart = [];
+
 const buttons = document.querySelectorAll(".card");
 buttons.forEach((button) => button.addEventListener("click", function(event){
-    let addedItem = event.target.closest(".card");
+    let selectedItem = event.target.closest(".card").getAttribute("data-item");
+    
+    let addedItem = Meats.find(item => item.name === selectedItem); 
     inCart.push(addedItem);
-    console.log(inCart);
+    showCart();
 }),
 );
+const cart = document.querySelector(".cart-items");
 
+function showCart(){
+    const Showtotal = document.querySelector(".total");
 
+    cart.innerHTML = "";
+    let total = 0;
+
+    inCart.forEach((item) => {
+        cart.insertAdjacentHTML(
+            "beforeend",
+            `<div class="cart-item" data-item="${item.name}">
+            <img src="${item.img}" alt="" />
+            <h3>${item.name}</h3>
+            <p>$${item.cost.toFixed(2)}</p>
+            <button class="btn-remove"> Remove</button>
+        </div>`,
+        );
+        total += item.cost;        
+    });
+    Showtotal.textContent = `Total: $${total.toFixed(2)}`;
+
+    const Remove = document.querySelectorAll(".btn-remove");
+    Remove.forEach((button) => button.addEventListener("click", function(event){
+        let removeItem = event.target.closest(".cart-item").getAttribute("data-item");
+        inCart = inCart.filter(item => item.name !== removeItem);
+        showCart();
+}),
+);
+};
 
