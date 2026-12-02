@@ -14,13 +14,22 @@ body {
   background-attachment: fixed;
   background-position: center;
 }
+.category {
+    align-items: center;
+    text-align: center;
+}
+.category button{
+  width: 18%;
+  height: 60px;
+}
 .card {
     height: 600px;
     width: 550px;
     background-color: #fdfcf9;
     text-align: center;
-    margin: 1rem;
+    border-radius: 2rem;
     image-rendering: auto;
+    margin: 1rem;    
 }
 
 .container {
