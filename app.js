@@ -81,9 +81,8 @@ function showCart(){
     Showtotal.textContent = `Total: $${total.toFixed(2)}`;
 
     const Remove = document.querySelectorAll(".btn-remove");
-    Remove.forEach((button) => button.addEventListener("click", function(event){
-        let removeItem = event.target.closest(".cart-item").getAttribute("data-item");
-        inCart = inCart.filter(item => item.name !== removeItem);
+    Remove.forEach((button, index) => button.addEventListener("click", function(){
+        inCart = inCart.filter((_, i) => i !== index);
         showCart();
 }),
 );
