@@ -1,7 +1,7 @@
 
 body {
   background-color: #eca6a8;
-  font-family: "Smokum", serif;
+  font-family: "Coiny", system-ui;
   font-size: 1.5rem;
 }
 .hero {
@@ -29,7 +29,7 @@ body {
 .category button{
   width: 16%;
   height: 55px;
-  font-family: "Smokum", serif;
+  font-family: "Coiny", system-ui;
   font-size: 1.5rem;
   background-color: #fdfcf9;
 }
@@ -51,7 +51,7 @@ body {
 }
 
 .img {
-  height: 350px;
+  height: 325px;
   width: 350px;
 }
 
@@ -60,7 +60,7 @@ body {
   width: 250px;
   border-radius: .5rem;
   background-color: #fdfcf9;
-  font-family: "Smokum", serif;
+  font-family: "Coiny", system-ui;
   cursor: pointer;
 
 }
@@ -76,7 +76,7 @@ body {
   width: 90%;
   font-size: 2rem;
   display: grid;
-  grid-template-columns: 350px 350px 300px 300px;
+  grid-template-columns: 25% 30% 30% 10%;
   align-items: center;
   background-color:#d64348;
   border-radius: .5cm;
@@ -99,6 +99,6 @@ body {
   border-radius: 0.5rem;
   font-size: 1.5rem;
   background-color: #fdfcf9;  
-  font-family: "Smokum", serif;
+  font-family: "Coiny", system-ui;
   cursor: pointer;
 }
